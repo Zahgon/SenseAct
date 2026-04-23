@@ -420,14 +420,14 @@ class DxlReacher1DEnv(RTRLBaseEnv, gym.core.Env):
 
     @property
     def observation_space(self):
-        return self._observation_space
+        pass
 
     @property
     def action_space(self):
-        return self._action_space
+        pass
 
     def scale_angle(self, angle):
-        return float((angle - self.angle_low)) / self.pos_range
+        pass
 
     def scale_action(self, action):
         return (2*(action - self.action_low)/ self.action_range) - 1.
@@ -436,4 +436,4 @@ class DxlReacher1DEnv(RTRLBaseEnv, gym.core.Env):
         super(DxlReacher1DEnv, self).close()
 
     def render(self, **kwargs):
-        return
+        pass

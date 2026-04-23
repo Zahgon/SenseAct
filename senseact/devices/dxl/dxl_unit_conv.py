@@ -51,12 +51,7 @@ class Affine(UnitConversion):
         self.coefs = None
 
     def set_x_lim(self, x_lim):
-        self.x_min, self.x_max = x_lim
-        Y = float(self.y_max - self.y_min)
-        X = float(self.x_max - self.x_min)
-        a = Y / X
-        b = -self.x_min * Y / X + self.y_min
-        self.coefs = float(a), float(b)
+        pass
 
     def fwd(self, x):
         a, b = self.coefs
@@ -87,8 +82,7 @@ class AngleVelRange(UnitConversion):
         self.x_max = None
 
     def set_x_lim(self, x_lim):
-        assert x_lim == (0, 1024 + 1023)
-        self.x_min, self.x_max = x_lim
+        pass
 
     def fwd(self, x):
         if x >= 1024:
@@ -126,8 +120,7 @@ class SignedPercentRange(UnitConversion):
         self.x_max = None
 
     def set_x_lim(self, x_lim):
-        assert x_lim == (0, 1024 + 1023)
-        self.x_min, self.x_max = x_lim
+        pass
 
     def fwd(self, x):
         x -= 1023
@@ -155,8 +148,7 @@ class BaudConversion(UnitConversion):
         self.x_max = None
 
     def set_x_lim(self, x_lim):
-        assert x_lim == (0, 255)
-        self.x_min, self.x_max = x_lim
+        pass
 
     def fwd(self, x):
         # x is sensor reading
@@ -232,8 +224,7 @@ class ReturnTimeDelayConversion(UnitConversion):
         self.x_max = None
 
     def set_x_lim(self, x_lim):
-        assert x_lim == (0, 255)
-        self.x_min, self.x_max = x_lim
+        pass
 
     def fwd(self, x):
         # x is sensor reading
@@ -261,7 +252,7 @@ class DriveModeConversion(UnitConversion):
         self.y_max = 255
 
     def set_x_lim(self, x_lim):
-        assert x_lim == (0, 255)
+        pass
 
     def fwd(self, x):
         # x is sensor reading

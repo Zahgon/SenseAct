@@ -184,8 +184,7 @@ def packet_write(dxl_id, reg0, *register_values):
     Returns:
         A bytearray representing the write data instruction packet
     """
-    return as_instruction_packet(
-        dxl_id, Instructions.WriteData, reg0, *register_values)
+    pass
 
 
 def packet_write_buffer(dxl_id, block, buf):
@@ -224,36 +223,11 @@ def packets_sync_write(block, data_rows):
         List of packets (numpy uint8 vectors) to write to serial bus.
 
     """
-    #pylint: disable=invalid-name
-    reg0 = block.offset
-    n_dxls, n_data_per_dxl = data_rows.shape
-    L = data_rows.size + 4
-    if 4 + L > 140:  # packet is too long, divide and conquer
-        assert n_dxls >= 2
-        rowsA = data_rows[:n_dxls / 2]
-        rowsB = data_rows[n_dxls / 2:]
-        rvalA = packets_sync_write(reg0, rowsA)
-        rvalB = packets_sync_write(reg0, rowsB)
-        return rvalA + rvalB
-
-    # command will fit into one packet
-
-    data = np.zeros(4 + L, dtype=np.uint8)
-    # FF FF FE len instr reg0 N
-    # id0 id0-reg0 id0-reg1 id0-reg{N-1}
-    # id1 id1-reg0 id1-reg1 id1-reg{N-1}
-    # ...
-    # chksum
-    data[0:7] = [0xFF, 0xFF, 0xFE, L,
-                 Instructions.SyncWrite,
-                 reg0, n_data_per_dxl - 1]
-    data[7:-1].reshape(data_rows.shape)[:] = data_rows
-    data[-1] = np.bitwise_not(data[2:-1].sum(dtype=np.uint8))
-    return [data]
+    pass
 
 def clear_port(port):
     """Clears device connection port."""
-    return
+    pass
 
 def close(port):
     """Closes device connection port."""
@@ -324,28 +298,28 @@ class Status(object):
 
     @property
     def input_voltage(self):
-        return self.error_byte & ERROR_BITS['input_voltage']
+        pass
 
     @property
     def angle_limit(self):
-        return self.error_byte & ERROR_BITS['angle_limit']
+        pass
 
     @property
     def overheat(self):
-        return self.error_byte & ERROR_BITS['overheat']
+        pass
 
     @property
     def range(self):
-        return self.error_byte & ERROR_BITS['range']
+        pass
 
     @property
     def chksum(self):
-        return self.error_byte & ERROR_BITS['chksum']
+        pass
 
     @property
     def overload(self):
-        return self.error_byte & ERROR_BITS['overload']
+        pass
 
     @property
     def instruction(self):
-        return self.error_byte & ERROR_BITS['instruction']
+        pass

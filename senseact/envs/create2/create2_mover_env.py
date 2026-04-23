@@ -364,11 +364,11 @@ class Create2MoverEnv(RTRLBaseEnv, gym.Env):
 
     @property
     def observation_space(self):
-        return self._observation_space
+        pass
 
     @property
     def action_space(self):
-        return self._action_space
+        pass
 
     def terminate(self):
         super(Create2MoverEnv, self).close()

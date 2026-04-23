@@ -74,19 +74,19 @@ class Reg(object):
 
     @property
     def dtype_string(self):
-        return '<u%i' % self.width
+        pass
 
     @property
     def y_min(self):
-        return self.unit.y_min
+        pass
 
     @property
     def y_max(self):
-        return self.unit.y_max
+        pass
 
     @property
     def y0(self):
-        return self.unit.fwd(self.x0)
+        pass
 
 
 class ContiguousRegisters(object):
@@ -131,20 +131,7 @@ class ContiguousRegisters(object):
 
     def _pretty_version(self):
         """Description: Find model number using the first two bytes of the DXL control table"""
-        if self._regs[0].offset == 0:
-            if self._regs[0].x0 == 12:
-                return 'AX12'
-            elif self._regs[0].x0 == 18:
-                return 'AX18'
-            elif self._regs[0].x0 == 29:
-                return 'MX28'
-            elif self._regs[0].x0 == 54:
-                return 'MX64'
-            elif self._regs[0].x0 == 64:
-                return 'MX106'
-            return self._regs[0].x0_bytes
-        else:
-            return None
+        pass
 
     def __str__(self):
         version = self._pretty_version()
@@ -154,21 +141,16 @@ class ContiguousRegisters(object):
             return NotImplemented
 
     def _calculate_and_assign_offsets(self, offset=0):
-        for reg in self._regs:
-            reg.offset = offset
-            offset += reg.width
+        pass
 
     def _assert_contiguous(self):
-        offset = self._regs[0].offset
-        for reg in self._regs:
-            assert reg.offset == offset
-            offset += reg.width
+        pass
 
     def __iter__(self):
         return iter(self._regs)
 
     def len(self):
-        return self.__len__()
+        pass
 
     def __len__(self):
         return len(self._regs)

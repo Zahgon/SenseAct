@@ -239,13 +239,4 @@ class DoubleInvertedPendulumEnv(RTRLBaseEnv, gym.core.Env):
 
     def _start_simulator_(self):
         """Starts gym simulator as in independent process that simulates the real world running in real-time."""
-        #Define Simulator object
-        self.simulator = GymSimulator(self.env,
-                                      gym_dt=self.gym_dt,
-                                      sensor_dt=self.sensor_dt,
-                                      is_render=self.is_render,
-                                     )
-
-        #start simulator as a separate process
-        self.pp = Process(target=self.simulator.run_simulator, args=())
-        self.pp.start()
+        pass

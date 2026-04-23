@@ -41,6 +41,4 @@ class RodCommunicator(Communicator):
 
     def _sensor_handler(self):
         """Read values from rod sensor."""
-        val = self.simulator.read_rod_sensor()
-        #update sensor buffer
-        self.sensor_buffer.write(val)
+        pass

@@ -83,54 +83,23 @@ class Communicator(Process):
 
     def run(self):
         """Starts sensor and actuator related threads/processes if they exist."""
-        # catching SIGTERM from terminate() call so that we can close thread
-        # on this spawn-process
-        signal.signal(signal.SIGTERM, self._close)
-
-        if self.use_sensor:
-            self._sensor_start()
-
-        if self.use_actuator:
-            self._actuator_start()
-
-        while self._sensor_running or self._actuator_running:
-            # if parent pid is no longer the same (1 on Linux if re-parented to init), then
-            # main process has been closed
-            if os.getppid() != self._parent_pid:
-                logging.info("Main environment process has been shutdown, closing communicator.")
-                self._close()
-                return
-
-            if (self._sensor_thread is not None and not self._sensor_thread.is_alive()) or \
-               (self._actuator_thread is not None and not self._actuator_thread.is_alive()):
-                logging.error("Sensor/Actuator thread has exited, closing communicator.")
-                self._close()
-                return
-
-            time.sleep(1)
+        pass
 
     def _sensor_start(self):
         """Starts sensor thread."""
-
-        self._sensor_thread = Thread(target=self._sensor_run)
-        self._sensor_thread.start()
+        pass
 
     def _actuator_start(self):
         """Starts actuator thread."""
-        self._actuator_thread = Thread(target=self._actuator_run)
-        self._actuator_thread.start()
+        pass
 
     def _sensor_run(self):
         """Loop for handling sensors."""
-        self._sensor_running = True
-        while self._sensor_running:
-            self._sensor_handler()
+        pass
 
     def _actuator_run(self):
         """Loop for handling actuators."""
-        self._actuator_running = True
-        while self._actuator_running:
-            self._actuator_handler()
+        pass
 
     def _sensor_handler(self):
         """Handles sensor packet communication and necessary processing.
@@ -152,10 +121,5 @@ class Communicator(Process):
         Close method can only be called on the spawn-process after `run` is called.
         *args, **kwargs - arguments required by signal.SIGTERM
         """
-        self._sensor_running = False
-        self._actuator_running = False
-        if self._sensor_thread is not None:
-            self._sensor_thread.join()
-        if self._actuator_thread is not None:
-            self._actuator_thread.join()
+        pass
 

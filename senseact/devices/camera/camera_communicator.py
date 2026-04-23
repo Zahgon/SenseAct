@@ -67,27 +67,11 @@ class CameraCommunicator(Communicator):
 
     def run(self):
         """Opening the video IO in the child process and invoke parent 'run' """
-        self._cap = cv.VideoCapture(self._device_id)
-
-        if not self._cap.isOpened():
-            raise IOError("Unable to open camera on device id {}".format(self._device_id))
-
-        self._cap.set(cv.CAP_PROP_FRAME_WIDTH, self._res[0])
-        self._cap.set(cv.CAP_PROP_FRAME_HEIGHT, self._res[1])
-
-        # main process loop
-        super(CameraCommunicator, self).run()
-
-        # try to close the IO when the process end
-        self._cap.release()
+        pass
 
     def _sensor_handler(self):
         """Block and read the next available frame."""
-        # reading the original frame in (height, width, depth) dimension
-        retval, frame = self._cap.read()
-        if retval:
-            # flatten and write to buffer
-            self.sensor_buffer.write(frame.flatten())
+        pass
 
     def _actuator_handler(self):
         """There's no actuator available for cameras."""

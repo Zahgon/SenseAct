@@ -64,11 +64,7 @@ class GymSimulator():
             obs_index: Observation index (or list of indices) associated with the
                 particular sensor.
         """
-        #read value from gym buffer
-        value, _, _ = gym_buffer.read()
-        value = np.array(value[0])
-        #write value to placeholder_buffer used to update observations use by rl agent
-        robot_buffer_list.write(value[obs_index])
+        pass
 
     def sensor_loop(self, sensor_dt, robot_buffer_list, gym_buffer, obs_index):
         """Runs as separate process. Update rl_buffer for a given sensor at a desired frequency.
@@ -82,46 +78,11 @@ class GymSimulator():
             obs_index: Observation index (or list of indices) associated with the
                 particular sensor.
         """
-        time_last_update = time.time()
-        while True:
-            self.update_from_gym(robot_buffer_list, gym_buffer, obs_index)
-            while time.time() - time_last_update < sensor_dt:
-                time.sleep(sensor_dt*0.01)
-            time_last_update = time.time()
+        pass
 
     def run_simulator(self):
         """Runs simulator in a loop calling the env.step() function."""
-        obs = self.env.reset()
-        done = 0
-        is_pause = 1
-        flag = flag_previous = 0
-        counter = 0
-        while True:
-            #maintain gym_dt time step
-            while time.time() - self.gym_update_time < self.gym_dt:
-                time.sleep(self.gym_dt*0.01)
-            self.gym_update_time = time.time()
-            #read latest desired action
-            action_vec, _, _ = self.sim_action_buffer.read()
-            action = action_vec[0][0]
-            flag_previous = flag
-            flag = action_vec[0][1]
-            if flag_previous == 1 and flag == 0:
-                is_pause=0
-            if flag == 1 and not is_pause: #reset environment
-                obs = self.env.reset()
-                self.gym_obs_buffer.write(obs)
-                is_pause = 1
-            elif flag == 0 and not is_pause: #apply gym step function (simulate real robot)
-                try:
-                    obs, reward_dummy, done_dummy, info = self.env.step(action)
-                    if self.is_render and counter%30==0:
-                        self.env.render()
-                    counter += 1
-                except NameError:
-                    print('Error: Action is undefined')
-                #publish observations to gym buffer
-                self.gym_obs_buffer.write(obs)
+        pass
 
     def read_cart_sensor(self):
         """Gets sensor value from robot (blocking).
@@ -129,13 +90,7 @@ class GymSimulator():
         Returns:
             List of observations associated with cart sensor.
         """
-        while True:
-            if self.sim_cart_obs_buffer.updated():
-                val, _, _ = self.sim_cart_obs_buffer.read_update()
-                break
-            else:
-                time.sleep(0.0001)
-        return val
+        pass
 
     def read_rod_sensor(self):
         """Gets sensor value from robot (blocking).
@@ -143,23 +98,15 @@ class GymSimulator():
         Returns:
             List of observations associated with rod sensor.
         """
-        while True:
-            if self.sim_rod_obs_buffer.updated():
-                val, _, _ = self.sim_rod_obs_buffer.read_update()
-                break
-            else:
-                time.sleep(0.0001)
-        return val
+        pass
 
     def read_last_cart_sensor(self):
         """Get sensor value from robot (non-blocking)."""
-        val, _, _ = self.sim_cart_obs_buffer.read()
-        return val
+        pass
 
     def read_last_rod_sensor(self):
         """Get sensor value from robot (non-blocking)."""
-        val, _, _ = self.sim_rod_obs_buffer.read()
-        return val
+        pass
 
     def write_cart_action(self, action):
         """Sends commanded action to robot.
@@ -167,31 +114,8 @@ class GymSimulator():
         Args:
             action: robot command to implement in env.step(action).
         """
-        self.sim_action_buffer.write(action)
+        pass
 
     def initialize_buffer_variables(self):
         """Initializes buffer types used to pass data between python processes."""
-        self.sim_action_buffer = SharedBuffer(
-            buffer_len=SharedBuffer.DEFAULT_BUFFER_LEN,
-            array_len=2,
-            array_type='d',
-            np_array_type='d',
-        )
-        self.sim_cart_obs_buffer = SharedBuffer(
-            buffer_len=SharedBuffer.DEFAULT_BUFFER_LEN,
-            array_len=2,
-            array_type='d',
-            np_array_type='d',
-        )
-        self.gym_obs_buffer = SharedBuffer(
-            buffer_len=SharedBuffer.DEFAULT_BUFFER_LEN,
-            array_len=11,
-            array_type='d',
-            np_array_type='d',
-        )
-        self.sim_rod_obs_buffer = SharedBuffer(
-            buffer_len=SharedBuffer.DEFAULT_BUFFER_LEN,
-            array_len=6,
-            array_type='d',
-            np_array_type='d',
-        )
+        pass

@@ -86,11 +86,11 @@ class EnvSpec():
 
     @property
     def observation_space(self):
-        return self._observation_space
+        pass
 
     @property
     def action_space(self):
-        return self._action_space
+        pass
 
 
 class NormalizedEnv(Env):
@@ -161,7 +161,7 @@ class NormalizedEnv(Env):
 
     @property
     def wrapped_env(self):
-        return self._wrapped_env
+        pass
 
     def start(self):
         return self._wrapped_env.start()
@@ -172,44 +172,37 @@ class NormalizedEnv(Env):
 
     @property
     def action_space(self):
-        return self._wrapped_env.action_space
+        pass
 
     @property
     def observation_space(self):
-        return self._wrapped_env.observation_space
+        pass
 
     def render(self, *args, **kwargs):
-        try:
-            return self._wrapped_env.render(*args, **kwargs)
-        except TypeError:
-            pass
+        pass
             # return self._wrapped_env.render()
 
     def log_diagnostics(self, paths, *args, **kwargs):
-        self._wrapped_env.log_diagnostics(paths, *args, **kwargs)
+        pass
 
     @property
     def horizon(self):
-        return self._wrapped_env.horizon
+        pass
 
     def terminate(self):
         self._wrapped_env.terminate()
 
     def get_param_values(self):
-        return self._wrapped_env.get_param_values()
+        pass
 
     def set_param_values(self, params):
-        self._wrapped_env.set_param_values(params)
+        pass
 
     def __getattr__(self, attr):
         orig_attr = self.wrapped_env.__getattribute__(attr)
         if callable(orig_attr):
             def hooked(*args, **kwargs):
-                result = orig_attr(*args, **kwargs)
-                # prevent wrapped_class from becoming unwrapped
-                if result == self.wrapped_env:
-                    return self
-                return result
+                pass
 
             return hooked
         else:

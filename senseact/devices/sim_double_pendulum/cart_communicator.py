@@ -48,12 +48,8 @@ class CartCommunicator(Communicator):
 
     def _sensor_handler(self):
         """Reads cart values from cart sensor."""
-        val = self.simulator.read_cart_sensor()
-        #update sensor buffer
-        self.sensor_buffer.write(val)
+        pass
 
     def _actuator_handler(self):
         """Sends actuation command to robot."""
-        if self.actuator_buffer.updated():
-            recent_actuation, _, _ = self.actuator_buffer.read_update()
-            self.simulator.write_cart_action(recent_actuation)
+        pass

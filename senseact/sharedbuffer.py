@@ -170,6 +170,4 @@ class SharedBuffer(object):
         Args:
             value: either 0 or 1
         """
-        self._access_lock.acquire()
-        self._data_updated.value = value
-        self._access_lock.release()
+        pass

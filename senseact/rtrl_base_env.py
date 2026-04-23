@@ -460,27 +460,4 @@ class RTRLBaseEnv(object):
         In singlethread run mode, this method is not called and the passing of information
         is handled by `sense` and `act`.
         """
-        while self._running:
-            # XXX on windows the parent pid stay the same even after the parent process
-            # has been killed, so this only works on Linux-based OS; possible alternative
-            # would be to establish a socket between to allow checking if the connection
-            # is alive.
-            if os.getppid() != self._parent_pid:
-                logging.info("Main environment process has been closed, shutting down polling loop.")
-                return
-
-            if self._reset_flag.value:
-                # Perform reset procedure defined by the environment class.
-                self._reset_()
-                # Signal that the reset is complete.
-                # The `reset` function in the main thread may block on this flag
-                self._reset_flag.value = 0
-
-            self._sensor_to_sensation_()
-            self._action_to_actuator_()
-            start = time.time()
-            if self._busy_loop:
-                while time.time() - start < self._sleep_time:
-                    continue
-            else:
-                time.sleep(self._sleep_time)
+        pass

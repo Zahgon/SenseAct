@@ -111,8 +111,7 @@ def read_vals(driver, port, idn):
     :param idn: Motor's id (integer)
     :return: A dictionary containing register names and corresponding values
     """
-    read_block = dxl_mx64.MX64.subblock('version_0', 'goal_acceleration', ret_dxl_type=driver.is_ctypes_driver)
-    return read(driver, port, idn, read_block)
+    pass
 
 
 def read_register(driver, port, idn, reg_name):
@@ -124,8 +123,7 @@ def read_register(driver, port, idn, reg_name):
     :param reg_name: Name of the register.
     :return:
     """
-    read_block = dxl_mx64.MX64.subblock(reg_name, reg_name, ret_dxl_type=driver.is_ctypes_driver)
-    return read(driver, port, idn, read_block)
+    pass
 
 
 def set_joint_mode(driver, port, idn, angle_low=-pi, angle_high=pi, speed=None):
@@ -139,11 +137,7 @@ def set_joint_mode(driver, port, idn, angle_low=-pi, angle_high=pi, speed=None):
     :param angle_low: min is -pi (fully CW)
     :param angle_high: max is pi (fully CCW)
     """
-    write_torque_mode_enable(driver, port, idn, 0)
-    write_angle_limit(driver, port, idn, angle_low, angle_high)
-
-    if speed is not None:
-        write_speed(driver, port, idn, speed)
+    pass
 
 
 def set_speed_mode(driver, port, idn):
@@ -153,8 +147,7 @@ def set_speed_mode(driver, port, idn):
     :param port: Port returned by make_connection
     :param idn: Motor id
     """
-    set_wheel_mode(driver, port, idn)
-    write_torque_mode_enable(driver, port, idn, 0)
+    pass
 
 
 def set_torque_mode(driver, port, idn):
@@ -165,9 +158,7 @@ def set_torque_mode(driver, port, idn):
     :param idn: Motor id
     :return:
     """
-    set_wheel_mode(driver, port, idn)
-    write_torque_mode_enable(driver, port, idn, 1)
-    write_torque_enable(driver, port, idn, 1)
+    pass
 
 
 def set_wheel_mode(driver, port, idn):
@@ -180,8 +171,7 @@ def set_wheel_mode(driver, port, idn):
     :param port: Port return by make_connection
     :param idn: Motor's id (integer)
     """
-    write_to_register(driver, port, idn, 'angle_limit_cw', -pi)
-    write_to_register(driver, port, idn, 'angle_limit_ccw', -pi)
+    pass
 
 
 def write_to_register(driver, port, idn, reg_name, val):
@@ -217,8 +207,7 @@ def write_angle_limit(driver, port, idn, angle_low, angle_high):
     :param angle_high: A float. Angle in radians
 
     """
-    write_to_register(driver, port, idn, "angle_limit_cw", angle_low)
-    write_to_register(driver, port, idn, "angle_limit_ccw", angle_high)
+    pass
 
 
 def write_pos(driver, port, idn, angle):
@@ -229,7 +218,7 @@ def write_pos(driver, port, idn, angle):
     :param idn: Motor's id (integer)
     :param angle: A float. Angle in radians
     """
-    write_to_register(driver, port, idn, "goal_pos", angle)
+    pass
 
 
 def write_torque_mode_enable(driver, port, idn, enable):
@@ -253,7 +242,7 @@ def write_torque_enable(driver, port, idn, enable):
     :param idn: Motor's id (integer)
     :param enable: 0 or 1
     """
-    write_to_register(driver, port, idn, 'torque_enable', enable)
+    pass
 
 
 def write_torque(driver, port, idn, current):
@@ -279,7 +268,7 @@ def write_speed(driver, port, idn, speed):
     :param speed:  Degrees/sec. [-684, 684]
     :return:
     """
-    write_to_register(driver, port, idn, 'moving_speed', speed)
+    pass
 
 
 def write_id(driver, port, current_id, new_id):
@@ -291,7 +280,7 @@ def write_id(driver, port, current_id, new_id):
     :param new_id: Motor's new id
     :return: Nothing
     """
-    write_to_register(driver, port, current_id, 'bus_id', new_id)
+    pass
 
 
 def write_baud(driver, port, idn, new_baud):
@@ -304,7 +293,7 @@ def write_baud(driver, port, idn, new_baud):
     :param new_baud: New baud value
     :return: Nothing
     """
-    write_to_register(driver, port, idn, 'baud', new_baud)
+    pass
 
 
 def write_rtd(driver, port, idn, rtd=0):
@@ -319,7 +308,7 @@ def write_rtd(driver, port, idn, rtd=0):
     :param rtd: Return Delay Time value
     :return:
     """
-    write_to_register(driver, port, idn, 'rtd', rtd)
+    pass
 
 
 def stop(driver, port, idn):
@@ -332,6 +321,4 @@ def stop(driver, port, idn):
     :param idn: Motor id
     :return:
     """
-    set_wheel_mode(driver, port, idn)
-    write_speed(driver, port, idn, 0)
-    write_torque(driver, port, idn, 0)
+    pass

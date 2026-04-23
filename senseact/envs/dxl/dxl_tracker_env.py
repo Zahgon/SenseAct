@@ -465,11 +465,11 @@ class DxlTracker1DEnv(RTRLBaseEnv, gym.core.Env):
 
     @property
     def observation_space(self):
-        return self._observation_space
+        pass
 
     @property
     def action_space(self):
-        return self._action_space
+        pass
 
     def scale_angle(self, x, oldMin=0., oldMax=1., newMin = 0., newMax = 1.):
         """ Scale angle to a different range
@@ -484,10 +484,7 @@ class DxlTracker1DEnv(RTRLBaseEnv, gym.core.Env):
         Returns:
             Scaled angle converted from the old range to new range
         """
-        oldRange = oldMax - oldMin
-        newRange = newMax - newMin
-        x_new = ((x - oldMin) * newRange / oldRange) + newMin
-        return x_new
+        pass
 
     def scale_action(self, action):
         return (2*(action - self.action_low)/ self.action_range) - 1.
@@ -496,4 +493,4 @@ class DxlTracker1DEnv(RTRLBaseEnv, gym.core.Env):
         super(DxlTracker1DEnv, self).close()
 
     def render(self, **kwargs):
-        return
+        pass

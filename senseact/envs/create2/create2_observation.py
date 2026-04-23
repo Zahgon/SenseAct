@@ -29,23 +29,7 @@ class Create2ObservationFactory(object):
         Returns:
             An Create2ObservationDim object or one of its subclasses.
         """
-        if name in ['light bump left signal', 'light bump front left signal', 'light bump center left signal',
-                    'light bump center right signal', 'light bump front right signal', 'light bump right signal']:
-            return Create2LightBumpDim(name, **self._kwargs)
-
-        if name in ['infrared character omni', 'infrared character left', 'infrared character right']:
-            return Create2InfraredCharacterDim(name, **self._kwargs)
-
-        if name in ['bumps and wheel drops']:
-            return Create2BumpsAndWheelDropsDim(name, **self._kwargs)
-
-        if name in ['charging sources available']:
-            return Create2ChargingSourcesAvailableDim(name, **self._kwargs)
-
-        if name in ['previous action']:
-            return Create2PrevActionDim(name, **self._kwargs)
-
-        return Create2ObservationDim(name, **self._kwargs)
+        pass
 
 
 class Create2ObservationDim(object):
@@ -72,21 +56,21 @@ class Create2ObservationDim(object):
 
     @property
     def packet_id(self):
-        return create2_config.PACKET_NAME_TO_ID[self._name] if self._name in create2_config.PACKET_NAME_TO_ID else None
+        pass
 
     @property
     def name(self):
-        return self._name
+        pass
 
     @property
     def lows(self):
         # assume normalized between -1 to 1
-        return [-1 for i in self.ranges] * self._obs_history
+        pass
 
     @property
     def highs(self):
         # assume normalized between -1 to 1
-        return [1 for i in self.ranges] * self._obs_history
+        pass
 
     @property
     def ranges(self):
@@ -95,11 +79,7 @@ class Create2ObservationDim(object):
         Returns:
             An array of 2D array like [[0, 1], [0, 1], ...] specifying the low and the high.
         """
-        try:
-            return self._stored_ranges
-        except AttributeError:
-            self._stored_ranges = self._ranges()
-            return self._stored_ranges
+        pass
 
     def normalized_handler(self, sensor_window):
         """Calculates the observation value and normalize to within -1 and 1.
@@ -142,7 +122,7 @@ class Create2ObservationDim(object):
         Returns:
             An array of 2D arrays like [[0, 1], [0, 1], ...] containing the range for each dimension.
         """
-        return [create2_config.PACKET_INFO[create2_config.PACKET_NAME_TO_ID[self._name]]['range']]
+        pass
 
     def _handler(self, sensor_window):
         """Handler of the dimension for processing incoming observation.
@@ -166,10 +146,7 @@ class Create2LightBumpDim(Create2ObservationDim):
         self.__beta = 4.2
 
     def _ranges(self):
-        signal_range = create2_config.PACKET_INFO[create2_config.PACKET_NAME_TO_ID[self._name]]['range']
-        s_small = 1.0 / np.sqrt(signal_range[0] - self.__beta)
-        s_large = 1.0 / np.sqrt(signal_range[1] - self.__beta)
-        return [[s_small, s_large]]
+        pass
 
     def _handler(self, sensor_window):
         s_curr = 1.0 / np.sqrt(max(1.0, sensor_window[-1][0][self._name] - self.__beta))
@@ -183,7 +160,7 @@ class Create2InfraredCharacterDim(Create2ObservationDim):
     averaged over specific window size and keeping packet history.
     """
     def _ranges(self):
-        return [[0, 1]] * 3 * self._ir_history
+        pass
 
     def _handler(self, sensor_window):
         output = np.array([0, 0, 0] * self._ir_history)
@@ -208,7 +185,7 @@ class Create2BumpsAndWheelDropsDim(Create2ObservationDim):
         self.__num_packets = max(1, int(self._dt / self._internal_timing))
 
     def _ranges(self):
-        return [[0, 1]] * 2
+        pass
 
     def _handler(self, sensor_window):
         bw = 0
@@ -228,7 +205,7 @@ class Create2ChargingSourcesAvailableDim(Create2ObservationDim):
         self.__num_packets = max(1, int(self._dt / self._internal_timing))
 
     def _ranges(self):
-        return [[0, sum((self.__num_packets - p) / self.__num_packets for p in range(self.__num_packets))]]
+        pass
 
     def _handler(self, sensor_window):
         csa = 0
@@ -240,8 +217,7 @@ class Create2ChargingSourcesAvailableDim(Create2ObservationDim):
 class Create2PrevActionDim(Create2ObservationDim):
     """Special dimension that returns the previous action."""
     def _ranges(self):
-        return list(create2_config.OPCODE_INFO[
-                        create2_config.OPCODE_NAME_TO_CODE[self._main_op]]['params'].values())
+        pass
 
     def _handler(self, sensor_window):
         """

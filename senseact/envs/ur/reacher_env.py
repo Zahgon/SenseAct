@@ -760,11 +760,11 @@ class ReacherEnv(RTRLBaseEnv, gym.core.Env):
 
     @property
     def observation_space(self):
-        return self._observation_space
+        pass
 
     @property
     def action_space(self):
-        return self._action_space
+        pass
 
     def terminate(self):
         """Gracefully terminates environment processes."""

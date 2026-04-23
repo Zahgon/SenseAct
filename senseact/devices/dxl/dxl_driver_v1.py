@@ -148,7 +148,7 @@ def read2bytes(port, idn, address):
     Returns:
         An int or float value read from the specified address of a DXL with id = idn
     """
-    return dynamixel.read2ByteTxRx(port, PROTOCOL_VERSION, idn, address)
+    pass
 
 
 def read1byte(port, idn, address):
@@ -162,7 +162,7 @@ def read1byte(port, idn, address):
     Returns:
         An int or float value read from the specified address of a DXL with id = idn
     """
-    return dynamixel.read1ByteTxRx(port, PROTOCOL_VERSION, idn, address)
+    pass
 
 
 def packet_write_buffer(idn, block, buf):
@@ -262,26 +262,7 @@ def sync_write(port, block, data):
             block: An instance of Contiguous Registers (defined in dxl_reg) containing the register to write to
             data: A zip of 2 lists - dxl_ids and values.
     """
-
-    address = block.offset
-    length = block.width
-
-    group_num = dynamixel.groupSyncWrite(port, PROTOCOL_VERSION, address, length)
-
-    for ind, (dxl_id, value) in enumerate(data):
-        dxl_addparam_result = ctypes.c_ubyte(dynamixel.groupSyncWriteAddParam(group_num, dxl_id, value, length)).value
-        if dxl_addparam_result != 1:
-            print(dxl_addparam_result)
-            print("[ID:%03d] groupSyncWrite addparam failed" % (dxl_id))
-
-    # Syncwrite goal position
-    dynamixel.groupSyncWriteTxPacket(group_num)
-    dxl_comm_result = dynamixel.getLastTxRxResult(port, PROTOCOL_VERSION)
-    if dxl_comm_result != COMM_SUCCESS:
-        print(dynamixel.getTxRxResult(PROTOCOL_VERSION, dxl_comm_result))
-
-    # Clear syncwrite parameter storage
-    dynamixel.groupSyncWriteClearParam(group_num)
+    pass
 
 
 def init_bulk_read(port):
@@ -293,8 +274,7 @@ def init_bulk_read(port):
         Returns:
             An instance of dynamixel.groupBulkRead defined in C
     """
-    group_num = dynamixel.groupBulkRead(port, PROTOCOL_VERSION)
-    return group_num
+    pass
 
 
 def bulk_read(port, blocks, dxl_ids, group_num=None):
@@ -317,54 +297,12 @@ def bulk_read(port, blocks, dxl_ids, group_num=None):
             For e.g., if present position and goal position are read from 2 motors, the output would be:
             {'1': {'present_pos': 2.34, 'goal_pos': 3.21}, '2': {'present_pos': 1.23, 'goal_pos': 2.55}}
     """
-    # Initialize Group bulk read instance
-    if group_num == None:
-        group_num = init_bulk_read(port)
-
-    if not isinstance(blocks, list):
-        blocks = blocks[blocks]
-
-    if not isinstance(dxl_ids, list):
-        dxl_ids = [dxl_ids]
-
-    assert len(blocks) == len(dxl_ids)
-
-    # Add parameter storage for Dynamixel#1 present position value
-    for i, (id, block) in enumerate(zip(dxl_ids, blocks)):
-        address = block.offset
-        length = block.width
-
-        dxl_addparam_result = ctypes.c_ubyte(
-            dynamixel.groupBulkReadAddParam(group_num, id, address, length)).value
-        if dxl_addparam_result != 1:
-            print("[ID:%03d] groupBulkRead addparam failed" % (id))
-
-    # Bulkread specified address
-    dynamixel.groupBulkReadTxRxPacket(group_num)
-    dxl_comm_result = dynamixel.getLastTxRxResult(port, PROTOCOL_VERSION)
-    if dxl_comm_result != COMM_SUCCESS:
-        print(dynamixel.getTxRxResult(PROTOCOL_VERSION, dxl_comm_result))
-
-    # Read the values and convert them
-    vals_dict = {}
-    for i, (id, block) in enumerate(zip(dxl_ids, blocks)):
-        address = block.offset
-        length = block.width
-        # Check if groupbulkread data of Dynamixel#1 is available
-        dxl_getdata_result = ctypes.c_ubyte(
-            dynamixel.groupBulkReadIsAvailable(group_num, id, address, length)).value
-        if dxl_getdata_result != 1:
-            print("[ID:%03d] groupBulkRead getdata failed" % (id))
-
-        raw_val = dynamixel.groupBulkReadGetData(group_num, id, address, length)
-        data = block.vals_from_data([raw_val])
-        vals_dict[i] = data
-    return vals_dict
+    pass
 
 
 def clear_port(port):
     """ Clears device port. """
-    dynamixel.clearPort(port)
+    pass
 
 
 def close(port):
